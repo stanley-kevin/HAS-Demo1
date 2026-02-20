@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Appointment Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">🏥 Hospital Management</div>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <nav class="menu">
+        <a class="active" href="#home">Home</a>
+        <a href="doctors.html" target="_blank">Doctors</a>
+        <a href="appointments.html" target="_blank">Appointments</a>
+        <a href="admin.html" target="_blank">Admin Panel</a>
+        <a href="#logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Book Your <span class="accent">Doctor</span> Appointment <span class="accent">Online</span>!</h1>
+          <p>Easily schedule your visit with experienced doctors.</p>
+          <div class="hero-cta">
+            <button class="btn primary" id="hero-book-btn">Book Appointment</button>
+            <a class="btn ghost" href="#appointments">View My Appointments</a>
+          </div>
+        </div>
+        <div class="hero-ill">
+          <img src="assets/MERN logo.jpg" alt="Hospital Management System" style="max-width: 100%; height: auto; border-radius: 8px;" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <div class="card interactive-card" id="search-card">
+        <div class="card-icon">
+          <img id="search-illustration" src="assets/MERN%20logo.jpg" alt="Search doctors illustration" width="44" height="44" />
+        </div>
+        <h3>Search Doctors</h3>
+        <p>Find specialists by department &amp; location.</p>
+        <div id="feature-search" class="feature-search" hidden>
+          <form id="feature-search-form">
+            <div class="field">
+              <label for="f-dept">Department</label>
+              <select id="f-dept">
+                <option value="">All</option>
+                <option>Cardiology</option>
+                <option>Orthopedics</option>
+                <option>Dermatology</option>
+                <option>Neurology</option>
+                <option>Pediatrics</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-location">Location</label>
+              <input id="f-location" type="text" placeholder="e.g. Mumbai" />
+            </div>
+            <div class="field">
+              <label for="f-doctor-name">Doctor Name</label>
+              <select id="f-doctor-name">
+                <option value="">All Doctors</option>
+                <option value="Dr. Sarah Sharma">Dr. Sarah Sharma</option>
+                <option value="Dr. Rohan Kulkarni">Dr. Rohan Kulkarni</option>
+                <option value="Dr. Aisha Patel">Dr. Aisha Patel</option>
+                <option value="Dr. Meera Singh">Dr. Meera Singh</option>
+                <option value="Dr. Amit Kumar">Dr. Amit Kumar</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button class="btn primary" type="submit">Search</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="card interactive-card" onclick="location.hash='appointments'">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2b6cb0" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Manage Appointments</h3>
+        <p>View, reschedule, or cancel your bookings.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Book Appointment</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="booking-form" class="booking-form">
+        <div class="form-group">
+          <label for="selected-doctor">Doctor</label>
+          <select id="selected-doctor" required>
+            <option value="">Select a doctor</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointment-date">Date</label>
+            <input id="appointment-date" type="date" required>
+          </div>
+          <div class="form-group">
+            <label for="appointment-time">Time</label>
+            <select id="appointment-time" required>
+              <option value="">Select time</option>
+              <option value="09:00">9:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="patient-name">Patient Name</label>
+          <input id="patient-name" type="text" required placeholder="Enter patient name">
+        </div>
+        <div class="form-group">
+          <label for="patient-phone">Phone Number</label>
+          <input id="patient-phone" type="tel" required placeholder="Enter phone number">
+        </div>
+        <div class="form-group">
+          <label for="appointment-reason">Reason for Visit</label>
+          <textarea id="appointment-reason" rows="3" placeholder="Describe your symptoms"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancel-booking">Cancel</button>
+          <button type="submit" class="btn primary">Book Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-content success-content">
+      <div class="success-icon">✅</div>
+      <h3>Appointment Booked Successfully!</h3>
+      <p>Your appointment has been scheduled. You will receive a confirmation email shortly.</p>
+      <button class="btn primary" id="success-ok">OK</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Hospital Management System</div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
